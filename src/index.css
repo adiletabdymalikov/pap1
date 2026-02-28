@@ -11,3 +11,65 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+body {
+  font-family: sans-serif;
+}
+
+
+h3 {
+  margin-bottom: 15px;
+}
+
+
+input {
+  width: 250px;
+  padding: 8px;
+  margin: 8px 0 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* Селекты */
+select {
+  width: 250px;
+  padding: 8px;
+  margin: 8px 0 15px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+
+button {
+  width: 250px;
+  padding: 10px;
+  background: #008c8c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+
+br + br + span,
+br + br + div,
+br + br + p {
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+
+.result-box {
+  margin-top: 20px;
+  font-size: 40px;
+  font-weight: bold;
+  color: white;
+  background: #0aa3a3;
+  padding: 20px;
+  width: 250px;
+  text-align: center;
+  border-radius: 10px;
+}

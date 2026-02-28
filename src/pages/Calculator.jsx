@@ -1,74 +1,73 @@
 import { useState } from "react";
 
-const Calculator = () => {
-  
-  let [num, setNum] = useState(0);
-  let [num2, setNum2] = useState(0);
-  let [sum, setSum] = useState(0);
-  let [name, setName] = useState();
+const TemperatureConverter = () => {
+  const [value, setValue] = useState("");
+  const [fromUnit, setFromUnit] = useState("C");
+  const [toUnit, setToUnit] = useState("F");
+  const [result, setResult] = useState("");
 
-  function plus() {
-    setSum(parseFloat(num) + parseFloat(num2));
-    setName("John");
-  }
-  function minus() {
-    setSum(parseFloat(num) - parseFloat(num2));
-    setName("John");
-  }
-  function multiply() {
-    setSum(parseFloat(num) * parseFloat(num2));
-    setName("John");
-  }
-  function divide() {
-    setSum(parseFloat(num) / parseFloat(num2));
-    setName("John");
-  }
+  function convert() {
+    const num = parseFloat(value);
 
+    if (isNaN(num)) {
+      setResult("Ошибка: введите число");
+      return;
+    }
+
+    let tempInC = 0;
  
-  let [consumption, setConsumption] = useState(0); 
-  let [distance, setDistance] = useState(0);       
-  let [price, setPrice] = useState(0);             
-  let [fuelCost, setFuelCost] = useState(0);       
+    // Приводим всё к Цельсию
+    if (fromUnit === "C") tempInC = num;
+    if (fromUnit === "F") tempInC = ((num - 32) * 5) / 9;
+    if (fromUnit === "K") tempInC = num - 273.15;
 
-  function calcFuel() {
-    const liters = (parseFloat(consumption) / 100) * parseFloat(distance);
-    const total = liters * parseFloat(price);
-    setFuelCost(total.toFixed(2)); 
+    let output = 0;
+
+    // Конвертация из Цельсия в нужную единицу
+    if (toUnit === "C") output = tempInC;
+    if (toUnit === "F") output = (tempInC * 9) / 5 + 32;
+    if (toUnit === "K") output = tempInC + 273.15;
+
+    setResult(output.toFixed(2));
   }
 
   return (
     <>
-      <h3>Обычный калькулятор</h3>
-      <input type="text" onChange={(e) => setNum(e.target.value)} />
-      <input type="text" onChange={(a) => setNum2(a.target.value)} />
-      <br />
-      Сумма: {sum} <br />
-      <button onClick={minus}>-</button>
-      <button onClick={plus}>+</button>
-      <button onClick={multiply}>*</button>
-      <button onClick={divide}>/</button>
-      <br />
-      {name}
+      <h3>Temperature Converter</h3>
 
-      <hr />
-
-      <h3>Калькулятор топлива</h3>
-
-      Расход (л/100км):  
-      <input type="text" onChange={(e) => setConsumption(e.target.value)} /> <br />
-
-      Дистанция (км):  
-      <input type="text" onChange={(e) => setDistance(e.target.value)} /> <br />
-
-      Цена за литр (€):  
-      <input type="text" onChange={(e) => setPrice(e.target.value)} /> <br />
-
-      <button onClick={calcFuel}>Рассчитать стоимость</button>
+      Enter Temperature:
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+      />
 
       <br />
-      Итог: {fuelCost} €
+
+      Degree:
+      <select value={fromUnit} onChange={(e) => setFromUnit(e.target.value)}>
+        <option value="C">°C</option>
+        <option value="F">°F</option>
+        <option value="K">K</option>
+      </select>
+
+      <br />
+
+      Convert In:
+      <select value={toUnit} onChange={(e) => setToUnit(e.target.value)}>
+        <option value="C">Celsius (°C)</option>
+        <option value="F">Fahrenheit (°F)</option>
+        <option value="K">Kelvin (K)</option>
+      </select>
+
+      <br />
+
+      <button onClick={convert}>Convert</button>
+
+      <br />
+      Result: {result}
     </>
   );
 };
 
-export default Calculator;
+export default TemperatureConverter; 
